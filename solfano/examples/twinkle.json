@@ -1,0 +1,2166 @@
+{
+ "format": "solfano-shared-score",
+ "formatVersion": 1,
+ "layout": {
+  "hands": "both",
+  "hasCompactSpacing": false,
+  "isLandscape": false,
+  "margin": 40,
+  "noteSize": 15,
+  "paper": "a4",
+  "showsComposer": true,
+  "showsCopyright": true,
+  "showsFingering": true,
+  "showsLyricist": true,
+  "showsMeasureNumbers": true,
+  "showsSubtitle": true,
+  "showsTitle": true,
+  "verticalMargin": 40
+ },
+ "manifest": {
+  "composer": "Traditional",
+  "createdAt": "2026-12-31T12:11:10Z",
+  "documentID": "38901974-BFDF-4A79-A6FB-842D82CB0F2D",
+  "key": "C",
+  "measureCount": 12,
+  "minReaderVersion": 5,
+  "schemaVersion": 6,
+  "subtitle": "",
+  "timeSignature": "4/4",
+  "title": "Twinkle Twinkle Little Star",
+  "updatedAt": "2026-12-31T12:11:10Z"
+ },
+ "score": {
+  "lyricTracks": [
+   {
+    "id": "9CAFEFB4-0A81-4EA1-A815-63B2CAF53302",
+    "kind": "verse",
+    "syllables": {
+     "01723854-CA47-490D-B5E5-EEF1BDB8C581": "kle",
+     "02055702-6C68-44A6-9456-A958F7B83BAD": "tle",
+     "12988D1B-CF52-43D4-A2BC-AB924E67D9AA": "Twin-",
+     "1A25977D-80D6-4AA4-9FEC-CC16E8441621": "bove",
+     "21BE8282-70DB-4E67-A95C-8BD33FEF29F9": "tle",
+     "30B45C7E-850F-4206-B3ED-3B66ABE3F2AB": "are.",
+     "33A40334-EFAC-4438-9D1E-5EBD97044579": "twin-",
+     "3673D99B-7DF1-4EB2-BCAE-4EAF78CBEFED": "a-",
+     "39686381-9168-4A91-97A0-87A40E550F5A": "world",
+     "3EF3A896-6D47-4F88-B89F-20391F97BDFE": "Twin-",
+     "4347278D-B7C4-4FF8-99CA-F2087841F239": "what",
+     "52795369-336E-4441-A861-4701CCBBD329": "star,",
+     "565079AE-5A9B-4469-8546-24D0289B026A": "I",
+     "5AFA5FD6-80E8-4C22-BD19-00D51208EA68": "kle",
+     "67544EC2-75CF-454B-9F02-09B25CCA4ED8": "kle",
+     "67556B09-4BF2-4261-8A46-D882C59CCC21": "won-",
+     "7122645F-C288-4E49-A8C2-896DE49B856D": "sky.",
+     "77AC28E2-529B-418D-9CF0-85400C678818": "der",
+     "77C0B542-4B0C-42A3-9E68-B297284714D6": "so",
+     "7858365B-729D-46CB-A113-B412C44593BD": "how",
+     "8164F9B5-07B9-4FE2-9963-01198E7FE53B": "in",
+     "83FF5F2F-0602-4982-A677-1103B9B511B8": "Up",
+     "8DC120DE-568D-4D14-858B-500C9131621F": "you",
+     "8F9A794A-94DF-481B-A50C-DD5F48B23CF2": "der",
+     "90E38D17-ECE4-4058-AD24-FD52F39178CF": "lit-",
+     "9DA38A66-9D64-4E61-969B-6B60DB1003E0": "won-",
+     "9F5B124A-B901-43D5-BFA4-9F883BF698D6": "star,",
+     "A7B8A4D5-B337-4847-8670-BD0EB7444268": "what",
+     "AE9462B4-020B-4BF5-B5C1-DDDFC3B6A160": "are.",
+     "B564DFDF-3AF7-4A78-9691-9DBF8AF3BE46": "the",
+     "B956608F-0115-4933-9A38-D3A4043D5CDC": "lit-",
+     "BC04CD4E-D6D4-4DAB-84B7-FB54CE7795BB": "dia-",
+     "C4215F11-DC2F-4A2A-B7D6-13926AA29EFA": "like",
+     "CA2A919E-EE69-431A-896F-D537FFBD5732": "high,",
+     "CDD813C8-944D-44C4-9293-AB34ADB85A88": "you",
+     "DA47A93C-7D91-4FFA-89EA-EA126EE83E8F": "how",
+     "E15F8BD9-67EB-4965-9ACE-DBBCDFE7FCAB": "a",
+     "E2E8C225-5EDB-4C31-8418-652351E6DF23": "twin-",
+     "E789F439-01FF-4306-8885-A98057B5E056": "kle",
+     "E9B3FB02-BF60-497A-9594-46162D43DA8E": "the",
+     "EFBA6320-1C6B-457D-9DCA-1A9495F2E6E6": "mond",
+     "FC0BF295-FC58-4B10-9458-8AC26D5B689C": "I"
+    },
+    "verseNumber": 1
+   }
+  ],
+  "measures": [
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "dynamics": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "value": "mp"
+     }
+    ],
+    "id": "E3CCE30D-181C-4330-A459-B31A0F073547",
+    "key": {
+     "fifths": 0
+    },
+    "number": "1",
+    "tempo": {
+     "beatUnit": 4,
+     "bpm": 96
+    },
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "12988D1B-CF52-43D4-A2BC-AB924E67D9AA",
+        "notes": [
+         {
+          "id": "7185FAFF-7A25-4E31-B859-62AA2362D41E",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "67544EC2-75CF-454B-9F02-09B25CCA4ED8",
+        "notes": [
+         {
+          "id": "BC6A7ED9-E482-4514-896C-72266CA51941",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "33A40334-EFAC-4438-9D1E-5EBD97044579",
+        "notes": [
+         {
+          "id": "E9CFAC32-086B-4423-A1D9-82D9F37D4281",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "5AFA5FD6-80E8-4C22-BD19-00D51208EA68",
+        "notes": [
+         {
+          "id": "B84776E4-5CAD-435F-A5F6-D356E4249327",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "C02DE15F-1E7F-4E72-B401-41BFBB5EBA08",
+        "notes": [
+         {
+          "id": "D7D19723-0AE9-4D77-8742-129B409C10FB",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "0F82D232-24D0-47D4-A5A7-0D1C4F998B19",
+        "notes": [
+         {
+          "id": "A6165CEE-9509-4F8A-B27A-B1B37449551B",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 4
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "id": "F88FF805-37FE-4D77-89DD-16E2134EBA52",
+    "key": {
+     "fifths": 0
+    },
+    "number": "2",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "90E38D17-ECE4-4058-AD24-FD52F39178CF",
+        "notes": [
+         {
+          "id": "56222475-7E31-4E28-8942-BCFCF73862E8",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 6,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "21BE8282-70DB-4E67-A95C-8BD33FEF29F9",
+        "notes": [
+         {
+          "id": "A04719F3-19EF-434E-A162-D809A12DA390",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 6,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "9F5B124A-B901-43D5-BFA4-9F883BF698D6",
+        "notes": [
+         {
+          "id": "3C95F23E-8AB1-4718-92DF-2722C4AC0B99",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "7717CC62-8004-4977-81E2-FA3B2F4741BD",
+        "notes": [
+         {
+          "id": "1933A431-C459-4F93-92BF-381FD3D03E14",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "4B159800-3985-4881-99AB-3D6D4A041C07",
+        "notes": [
+         {
+          "id": "0BFCCEDD-7EE1-4923-B52E-D284CCD02813",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 4
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "id": "7FF90472-5E5F-42C3-8C9F-461C523E5AC0",
+    "key": {
+     "fifths": 0
+    },
+    "number": "3",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "DA47A93C-7D91-4FFA-89EA-EA126EE83E8F",
+        "notes": [
+         {
+          "id": "BB329FB6-2D6E-44D9-808D-931893DB8518",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "FC0BF295-FC58-4B10-9458-8AC26D5B689C",
+        "notes": [
+         {
+          "id": "1AD55E83-AF0B-497C-B38B-04E87667DCA9",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "67556B09-4BF2-4261-8A46-D882C59CCC21",
+        "notes": [
+         {
+          "id": "9A3D2DAA-1B37-4F21-8075-9EB5409A697B",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "8F9A794A-94DF-481B-A50C-DD5F48B23CF2",
+        "notes": [
+         {
+          "id": "650D18FB-84D8-416F-8637-35FB8D270376",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "32991B8B-0651-4EAE-8F83-EBA1D5D8571D",
+        "notes": [
+         {
+          "id": "E90C35F0-2C82-4C15-B4B2-FF9D8AF3BECA",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "F96D8ECA-C36A-4DC8-B9B5-73B9D8713877",
+        "notes": [
+         {
+          "id": "940B980B-8EE3-49C5-BBAA-6FE93FB8CBB1",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "7",
+       "root": {
+        "alteration": 0,
+        "degree": 5
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "id": "DBA354F7-64DC-4924-8C58-DFE757A3E183",
+    "key": {
+     "fifths": 0
+    },
+    "number": "4",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "4347278D-B7C4-4FF8-99CA-F2087841F239",
+        "notes": [
+         {
+          "id": "6D2941F8-0D89-41DA-B9AB-91848EE6BC43",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 2,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "8DC120DE-568D-4D14-858B-500C9131621F",
+        "notes": [
+         {
+          "id": "56282B60-2D13-4F10-8087-2389BCA4A3C7",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 2,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "30B45C7E-850F-4206-B3ED-3B66ABE3F2AB",
+        "notes": [
+         {
+          "id": "202D9E19-51F9-446F-9235-4B76DBAF0317",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "350A0B40-3555-4821-B7C6-0D96313A2403",
+        "notes": [
+         {
+          "id": "5DF408F3-1D40-4446-A461-C0567E6AA089",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "A479632E-2969-41FA-A324-0D5FD1FC3936",
+        "notes": [
+         {
+          "id": "1DED426D-D08E-4149-8D89-92790E5AC69B",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 4
+       }
+      }
+     }
+    ],
+    "id": "C25F759F-6AF1-4303-B92E-4E5AE9E2E188",
+    "key": {
+     "fifths": 0
+    },
+    "number": "5",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "83FF5F2F-0602-4982-A677-1103B9B511B8",
+        "notes": [
+         {
+          "id": "58E11B98-FB68-4042-A8B7-67EE9702B26E",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "3673D99B-7DF1-4EB2-BCAE-4EAF78CBEFED",
+        "notes": [
+         {
+          "id": "1DCB2870-186B-49FC-9891-C2CECA4C54E3",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "1A25977D-80D6-4AA4-9FEC-CC16E8441621",
+        "notes": [
+         {
+          "id": "A4187B56-B401-4760-AC62-408956141C2A",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "E9B3FB02-BF60-497A-9594-46162D43DA8E",
+        "notes": [
+         {
+          "id": "68B0D7AC-D670-442F-AA86-113B1FC3972C",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "952E9BC1-93B0-4B5A-A729-48CDAFFD5CF4",
+        "notes": [
+         {
+          "id": "29EC3EA2-253F-4C89-BFEF-A018B7C6660F",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "6AC938DC-AB46-433D-B56A-73A684C2810B",
+        "notes": [
+         {
+          "id": "6BFE6476-17B9-4684-B069-49A1D3E8D251",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 5
+       }
+      }
+     }
+    ],
+    "id": "5F5CBA88-09D9-42C7-8A2A-12D5B825ABE6",
+    "key": {
+     "fifths": 0
+    },
+    "number": "6",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "39686381-9168-4A91-97A0-87A40E550F5A",
+        "notes": [
+         {
+          "id": "F028F0ED-DA3F-4E41-A77C-F408DDE72EB3",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "77C0B542-4B0C-42A3-9E68-B297284714D6",
+        "notes": [
+         {
+          "id": "CD65E834-56F3-43D2-B6FC-4A0162C66C24",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "CA2A919E-EE69-431A-896F-D537FFBD5732",
+        "notes": [
+         {
+          "id": "A197EEFC-7038-4DE0-9EF9-FFA644133D57",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 2,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "FFCC9159-51D7-4237-BCE3-37650259CB6C",
+        "notes": [
+         {
+          "id": "7FC0DD43-04E3-4166-A461-AC8701998E95",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "5F06026E-DC61-411E-B184-8250E48AF5F7",
+        "notes": [
+         {
+          "id": "21EB3467-AF20-447C-8EF1-EE5BD3E4039F",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 4
+       }
+      }
+     }
+    ],
+    "id": "FC39A48A-C2AE-4462-9398-0ABB5A267F50",
+    "key": {
+     "fifths": 0
+    },
+    "number": "7",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "C4215F11-DC2F-4A2A-B7D6-13926AA29EFA",
+        "notes": [
+         {
+          "id": "3529B793-17B3-45B8-BF32-CB3BDD99480C",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "E15F8BD9-67EB-4965-9ACE-DBBCDFE7FCAB",
+        "notes": [
+         {
+          "id": "1674E220-F030-4BA8-BB5C-63CEFC48EE2E",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "BC04CD4E-D6D4-4DAB-84B7-FB54CE7795BB",
+        "notes": [
+         {
+          "id": "84C90B0A-C6FD-492B-8B15-C85B1E56F60D",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "EFBA6320-1C6B-457D-9DCA-1A9495F2E6E6",
+        "notes": [
+         {
+          "id": "2DB55E3F-9009-4D2C-8D0E-6C85E63A7061",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "DE40342E-31AE-46B3-98E5-86E18D2C820C",
+        "notes": [
+         {
+          "id": "428DF74D-80D4-4BBD-A5D9-ED96AE4EAF53",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "1E86BF60-2A8B-4D0F-8431-53291E83D1CA",
+        "notes": [
+         {
+          "id": "8663F81A-7057-4AE0-BF61-AF95B552FBF6",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 5
+       }
+      }
+     }
+    ],
+    "id": "354954B3-D736-4489-9A7B-67A8DEBF8AC7",
+    "key": {
+     "fifths": 0
+    },
+    "number": "8",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "8164F9B5-07B9-4FE2-9963-01198E7FE53B",
+        "notes": [
+         {
+          "id": "04C3CB85-51CD-4626-B653-24765F8E99F2",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "B564DFDF-3AF7-4A78-9691-9DBF8AF3BE46",
+        "notes": [
+         {
+          "id": "01BBDD9B-AB08-4D74-AFAF-16A0CFD394A5",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "7122645F-C288-4E49-A8C2-896DE49B856D",
+        "notes": [
+         {
+          "id": "B1FC468D-8448-4402-BA49-14EBF3D4A38B",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 2,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "BCC60AE5-56F4-464B-94D1-37CAD263B9B3",
+        "notes": [
+         {
+          "id": "FE98E431-00A1-4D9E-BD32-86CCCE0CBFD6",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "ECD3A215-174B-4ED8-925A-6CE0A0A9D79B",
+        "notes": [
+         {
+          "id": "DBB208DE-E177-4A81-9BAB-8037440DB43C",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "id": "B7AFA5D3-B3E5-413D-8F42-D0EF6BD22916",
+    "key": {
+     "fifths": 0
+    },
+    "number": "9",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "3EF3A896-6D47-4F88-B89F-20391F97BDFE",
+        "notes": [
+         {
+          "id": "64E071FB-AA56-4805-9839-44FD97DE1BBC",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "01723854-CA47-490D-B5E5-EEF1BDB8C581",
+        "notes": [
+         {
+          "id": "5214CA74-5BE9-40ED-B812-6BBEF6407FB6",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "E2E8C225-5EDB-4C31-8418-652351E6DF23",
+        "notes": [
+         {
+          "id": "74ED010D-8608-4891-A882-FADE4235E8C8",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "E789F439-01FF-4306-8885-A98057B5E056",
+        "notes": [
+         {
+          "id": "0FF9A35D-19CE-4CE9-A365-2DCC3601A3F7",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "6F6897DD-0D9F-46C1-8FC1-7012F19E93C8",
+        "notes": [
+         {
+          "id": "8CCD69AC-7AF4-4B67-A8C5-AC5DEEDE8DF5",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "5493FDC6-86E0-4CB9-B217-6ED35ECA02E0",
+        "notes": [
+         {
+          "id": "BE20E1A9-8F4A-4DDB-9322-C081914E126E",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 4
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "id": "96DA37D4-549C-4B98-8CFB-C9514CC91E04",
+    "key": {
+     "fifths": 0
+    },
+    "number": "10",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "B956608F-0115-4933-9A38-D3A4043D5CDC",
+        "notes": [
+         {
+          "id": "67DDE0C9-5B27-4860-BAA2-290C727E9C4C",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 6,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "02055702-6C68-44A6-9456-A958F7B83BAD",
+        "notes": [
+         {
+          "id": "157ED9CA-E537-4455-AE0F-9A5D4A308525",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 6,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "52795369-336E-4441-A861-4701CCBBD329",
+        "notes": [
+         {
+          "id": "E899956B-B0DB-436D-9586-D9DA4E247C88",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "88E57828-1438-4B52-BE2F-C523A134766E",
+        "notes": [
+         {
+          "id": "FBCA8567-A9AE-46CF-BBBF-D87724FE7F0F",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "1AC26949-866E-460C-853B-ECF8FEBA6167",
+        "notes": [
+         {
+          "id": "236B2EC1-6D29-4B75-9BD5-7EBF25F2D9F7",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "normal",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 4
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "id": "D8EE0039-9E6C-4470-9C53-4554AA08D44F",
+    "key": {
+     "fifths": 0
+    },
+    "number": "11",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "7858365B-729D-46CB-A113-B412C44593BD",
+        "notes": [
+         {
+          "id": "295B406A-30AA-4F84-AD1F-A8D9F08AC0B8",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "565079AE-5A9B-4469-8546-24D0289B026A",
+        "notes": [
+         {
+          "id": "7FEF9A33-303B-446F-BDC5-9DD65302C184",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "9DA38A66-9D64-4E61-969B-6B60DB1003E0",
+        "notes": [
+         {
+          "id": "51140CF1-04DA-4D2D-B515-BC4FB37D02D2",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "77AC28E2-529B-418D-9CF0-85400C678818",
+        "notes": [
+         {
+          "id": "DE88F83F-90B1-4AA3-9551-CFD31F240838",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 3,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "E30FCAC8-7700-4178-A879-5532DAB457E8",
+        "notes": [
+         {
+          "id": "8ADF57DE-6ECE-4347-849A-6515FBB31C3F",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 4,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "F1D01359-1CF5-4AAE-9E42-646B560502A2",
+        "notes": [
+         {
+          "id": "660B85A2-7581-4954-8377-B0D2BBE31560",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   },
+   {
+    "barline": "final",
+    "chords": [
+     {
+      "position": {
+       "denominator": 1,
+       "numerator": 0
+      },
+      "symbol": {
+       "quality": "7",
+       "root": {
+        "alteration": 0,
+        "degree": 5
+       }
+      }
+     },
+     {
+      "position": {
+       "denominator": 2,
+       "numerator": 1
+      },
+      "symbol": {
+       "quality": "",
+       "root": {
+        "alteration": 0,
+        "degree": 1
+       }
+      }
+     }
+    ],
+    "id": "D0C6F794-2528-4426-9BFC-41154581985F",
+    "key": {
+     "fifths": 0
+    },
+    "number": "12",
+    "timeSignature": {
+     "beatUnit": 4,
+     "beats": 4
+    },
+    "voices": [
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "A7B8A4D5-B337-4847-8670-BD0EB7444268",
+        "notes": [
+         {
+          "id": "97EFABDB-6612-43DF-A0BA-183D750391A9",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 2,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "CDD813C8-944D-44C4-9293-AB34ADB85A88",
+        "notes": [
+         {
+          "id": "E650AB6C-E57D-4341-AFE9-D37D1F356029",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 2,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 4,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "AE9462B4-020B-4BF5-B5C1-DDDFC3B6A160",
+        "notes": [
+         {
+          "id": "71D3B249-75E7-4608-87E7-A857A59AEB08",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": 0
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "right",
+       "number": 1
+      }
+     },
+     {
+      "events": [
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "C082A58E-F4C0-436C-AE61-DA665D9F3338",
+        "notes": [
+         {
+          "id": "E241D2EF-1958-42D0-8DCA-76E7FAAF9FA4",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 5,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       },
+       {
+        "fingering": [],
+        "graceNotes": [],
+        "hasArpeggio": false,
+        "id": "8BFF72E2-BA76-498C-A037-5E8076D022C1",
+        "notes": [
+         {
+          "id": "ECE8F7FE-1F62-4461-AC5E-6DAB9CACED7F",
+          "isTiedFromPrevious": false,
+          "pitch": {
+           "alteration": 0,
+           "degree": 1,
+           "octave": -1
+          }
+         }
+        ],
+        "value": {
+         "base": 2,
+         "dots": 0
+        }
+       }
+      ],
+      "key": {
+       "hand": "left",
+       "number": 1
+      }
+     }
+    ]
+   }
+  ],
+  "metadata": {
+   "composer": "Traditional",
+   "copyright": "",
+   "lyricist": "Jane Taylor",
+   "notes": [],
+   "subtitle": "",
+   "title": "Twinkle Twinkle Little Star"
+  },
+  "slurs": []
+ }
+}

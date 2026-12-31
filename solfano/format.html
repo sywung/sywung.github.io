@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自己做譜、改譜 — 數譜 Solfano / Make and edit scores</title>
+  <meta name="description" content="用數譜（Solfano）自己建立或修改簡譜：請 AI 幫忙打譜、文字譜寫法、.solfanoz 檔案格式與工具。How to create and edit Solfano jianpu scores." />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Heiti TC", Arial, sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 2rem;
+      background-color: #ffffff;
+      color: #111111;
+    }
+    main { max-width: 860px; margin: auto; }
+    h1, h2, h3 { line-height: 1.4; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    h2 { margin-top: 2.5rem; font-size: 1.4rem; }
+    h3 { margin-top: 1.5rem; font-size: 1.1rem; }
+    hr { margin: 3rem 0; }
+    ul, ol { padding-left: 1.5rem; }
+    li { margin: 0.3rem 0; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    code { background: #f3f3f1; padding: 0.1em 0.35em; border-radius: 4px; }
+    pre { background: #f3f3f1; padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.6; margin: 0.5rem 0; }
+    pre code { background: none; padding: 0; }
+    pre.wrap { white-space: pre-wrap; }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid #ddd; }
+    td:first-child { white-space: nowrap; }
+    button { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.9rem; border: 1px solid #888; border-radius: 6px; background: #fff; color: #111; cursor: pointer; }
+    button:hover { background: #f3f3f1; }
+    button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    footer { margin-top: 3rem; font-size: 0.9rem; color: #555; }
+    @media (max-width: 600px) { body { padding: 1.25rem; } }
+  </style>
+</head>
+<body>
+<main>
+
+<h1>自己做譜、改譜</h1>
+<p><a href="/solfano/">數譜（Solfano）</a> · <a href="#english">English</a> · <strong>最後更新日期：</strong>2026-12-31</p>
+
+<p>數譜裡的曲譜都可以自己新增或修改。可以直接在 App 裡編輯，也可以請 ChatGPT、Claude、Gemini 等 AI 幫忙打譜，不需要會寫程式。</p>
+
+<h2>做一首新曲</h2>
+<ol>
+  <li>在數譜按「新曲譜」，填曲名，<strong>「小節」設成 1</strong>，按「建立」。小節數之後會自動增加。</li>
+  <li>按「AI 協助」（星星圖示），寫下你要什麼，例如「把我附上的譜照片打成簡譜」。</li>
+  <li>按「複製要貼給 Claude 的內容」，貼給你平常用的 AI（不一定要用 Claude），需要時附上樂譜照片。</li>
+  <li>複製 AI 的整段回覆，回到數譜貼上，按「預覽修改」。</li>
+  <li>看過沒問題，按「套用」。</li>
+</ol>
+<p>AI 看照片打譜常會有錯，請對照原譜，並按播放聽一次。</p>
+
+<h2>修改現有的曲譜</h2>
+<ul>
+  <li><strong>自己改：</strong>打開曲譜，按「編輯」（鉛筆圖示），點音符就能修改。</li>
+  <li><strong>請 AI 改：</strong>打開曲譜，按「AI 協助」，寫下要改什麼，例如「把左手改成分解和弦」，其他步驟和上面相同。可以只選幾個小節。</li>
+</ul>
+<p>套用前都會先預覽，套用後也可以復原。</p>
+
+<h2>自己寫文字譜</h2>
+<p>「AI 協助」貼上的內容就是文字譜，你也可以自己寫。下面這份可以直接複製來試：</p>
+<button type="button" data-copy="sample">複製範例</button>
+<pre><code id="sample">title: Twinkle Twinkle Little Star
+measures: 1-4
+key: 1=C
+time: 4/4
+tempo: 96
+measure 1: chords C@1
+measure 4: chords G7@1 C@3, barline final
+RH | 1 1 5 5 | 6 6 5 - | 4 4 3 3 | 2 2 1 - |
+LH | 1, - 5, - | 4, - 1, - | 4, - 1, - | 5, - 1, - |
+L1 [verse] Twin-kle twin-kle lit-tle star, how I won-der what you are.</code></pre>
+<table>
+  <thead><tr><th>寫法</th><th>意思</th></tr></thead>
+  <tbody>
+    <tr><td><code>RH</code> <code>LH</code> <code>L1</code></td><td>右手、左手、第 1 段歌詞</td></tr>
+    <tr><td><code>1</code>～<code>7</code>、<code>0</code></td><td>音、休止符；沒有記號就是一拍（四分音符）</td></tr>
+    <tr><td><code>1'</code> <code>1,</code></td><td>高八度、低八度</td></tr>
+    <tr><td><code>#4</code> <code>b7</code></td><td>升、降</td></tr>
+    <tr><td><code>1_</code> <code>1__</code></td><td>八分、十六分音符</td></tr>
+    <tr><td><code>1.</code> <code>1 -</code></td><td>附點、多延長一拍</td></tr>
+    <tr><td><code>(1 3 5)</code></td><td>同時彈的和弦</td></tr>
+    <tr><td><code>~5</code></td><td>延音，接續前一個同音</td></tr>
+    <tr><td><code>[1_ 2_ 3_]</code></td><td>三連音</td></tr>
+  </tbody>
+</table>
+<p>反覆、跳房子、強弱、踏板、倚音等寫法，請看<a href="format.txt">完整格式說明</a>。</p>
+
+<h2>請 AI 直接做成曲譜檔</h2>
+<p>如果你的 AI 可以執行程式並提供檔案下載，可以請它直接做出 <code>.solfanoz</code> 檔，在數譜用「開啟檔案…」開啟。把這段貼給它：</p>
+<button type="button" data-copy="prompt">複製這段</button>
+<pre class="wrap"><code id="prompt">請幫我做一份數譜（Solfano）的曲譜檔。
+先讀格式說明：https://twater.cc/solfano/format.txt
+再下載工具：https://twater.cc/solfano/solfano.py
+寫好 JSON 後，用 solfano.py pack 檢查並打包，給我可以下載的 .solfanoz 檔。
+看不清楚的音不要猜，請告訴我是第幾小節。
+
+我要的曲譜：（寫下曲名與需求，或附上樂譜、我現有的 .solfanoz 檔）</code></pre>
+<p>要修改現有的曲譜，先在 App 的匯出選單按「分享曲譜檔…」存出 <code>.solfanoz</code>，再附給 AI。改好的檔案會存成新的一首，不會蓋掉原本的。</p>
+<p>AI 如果打不開網址，請先下載上面兩個檔案，再附加給它。</p>
+
+<h2>格式與工具</h2>
+<ul>
+  <li><a href="format.txt">format.txt</a>：完整格式說明，包含文字譜與檔案的每個欄位，AI 也讀得懂</li>
+  <li><a href="solfano.py" download>solfano.py</a>：解開、檢查、打包 <code>.solfanoz</code> 的工具，需要 Python 3.9 以上</li>
+  <li>範例〈Twinkle Twinkle Little Star〉：<a href="examples/twinkle.solfanoz" download>曲譜檔</a>、<a href="examples/twinkle.txt">文字譜</a>、<a href="examples/twinkle.json">JSON</a></li>
+</ul>
+
+<h2>注意事項</h2>
+<ul>
+  <li>貼給 AI 的曲譜與歌詞，會由該 AI 服務依它的隱私權政策處理。</li>
+  <li>很多歌曲的詞曲有著作權。公開或分享自己做的譜之前，請先確認你有權利這樣做。</li>
+  <li>App Store 帳號在中國大陸時，App 不提供「AI 協助」，但仍可自己編輯，也可以開啟 <code>.solfanoz</code> 檔。</li>
+</ul>
+<p>有問題請來信：<a href="mailto:sywung@gmail.com">sywung@gmail.com</a></p>
+
+<hr />
+
+<div id="english" lang="en">
+<h1>Make and edit scores</h1>
+<p><strong>Last updated:</strong> 2026-12-31</p>
+
+<p>You can create or change any score in Solfano, either in the app's editor or with help from an AI such as ChatGPT, Claude or Gemini. No programming is needed.</p>
+
+<h2>Create a new score</h2>
+<ol>
+  <li>In Solfano, choose <strong>New Score</strong>, enter a title, <strong>set the number of measures to 1</strong>, and create it. More measures are added automatically later.</li>
+  <li>Open <strong>AI Assist</strong> (the sparkles icon) and describe what you want, such as "Turn the attached photo into jianpu".</li>
+  <li>Tap <strong>Copy Text for Claude</strong> and paste it into the AI you use. It does not have to be Claude. Attach a photo of the sheet music if you have one.</li>
+  <li>Copy the AI's whole reply, paste it into Solfano, and tap <strong>Preview Changes</strong>.</li>
+  <li>If it looks right, tap <strong>Apply</strong>.</li>
+</ol>
+<p>AI often makes mistakes when reading sheet music from photos. Compare the result with the original and play it once.</p>
+
+<h2>Change an existing score</h2>
+<p>Open the score and tap <strong>Edit</strong> (the pencil icon) to change notes yourself, or use <strong>AI Assist</strong> as above. You always see a preview first, and you can undo after applying.</p>
+
+<h2>Ask an AI for a score file</h2>
+<p>If your AI can run code and give you files, it can make a <code>.solfanoz</code> file that you open in Solfano. Paste this:</p>
+<button type="button" data-copy="prompt-en">Copy</button>
+<pre class="wrap"><code id="prompt-en">Please make a score file for the Solfano app.
+First read the format: https://twater.cc/solfano/format.txt
+Then download the tool: https://twater.cc/solfano/solfano.py
+Write the JSON, use "solfano.py pack" to check and pack it, and give me the .solfanoz file to download.
+Do not guess notes you cannot read. Tell me which measures they are in.
+
+The score I want: (title and request, or attach sheet music or an existing .solfanoz file)</code></pre>
+<p>To change an existing score this way, use <strong>Share Score File…</strong> in the app's export menu and attach the file. The edited file opens as a new score and does not replace the original.</p>
+
+<h2>Format and tools</h2>
+<ul>
+  <li><a href="format.txt">format.txt</a>: the full format, in Chinese with literal field names; AI assistants can read it</li>
+  <li><a href="solfano.py" download>solfano.py</a>: unpacks, checks and packs <code>.solfanoz</code> files (Python 3.9 or later)</li>
+  <li>Example, "Twinkle Twinkle Little Star": <a href="examples/twinkle.solfanoz" download>score file</a>, <a href="examples/twinkle.txt">text score</a>, <a href="examples/twinkle.json">JSON</a></li>
+</ul>
+
+<h2>Please note</h2>
+<ul>
+  <li>Scores and lyrics you give to an AI are handled under that service's privacy policy.</li>
+  <li>Many songs are protected by copyright. Make sure you have the right to share a score before you publish it.</li>
+  <li>AI Assist is not available with a mainland China App Store account. Editing and opening <code>.solfanoz</code> files still work.</li>
+</ul>
+<p>Questions: <a href="mailto:sywung@gmail.com">sywung@gmail.com</a></p>
+</div>
+
+<footer>
+  <p><a href="/solfano/">數譜 Solfano</a> · <a href="/">twater.cc</a></p>
+</footer>
+</main>
+<script>
+  document.querySelectorAll("button[data-copy]").forEach((button) => {
+    const label = button.textContent;
+    button.addEventListener("click", async () => {
+      const source = document.getElementById(button.dataset.copy);
+      const isEnglish = button.closest("[lang]").lang === "en";
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        button.textContent = isEnglish ? "Copied" : "已複製";
+      } catch {
+        getSelection().selectAllChildren(source);
+        button.textContent = isEnglish ? "Selected. Please copy it" : "已選取，請自行複製";
+      }
+      setTimeout(() => { button.textContent = label; }, 2000);
+    });
+  });
+</script>
+</body>
+</html>

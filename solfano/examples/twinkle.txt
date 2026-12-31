@@ -1,0 +1,26 @@
+title: Twinkle Twinkle Little Star
+measures: 1-12
+key: 1=C
+time: 4/4
+tempo: 96
+measure 1: chords C@1, dynamics mp@1
+measure 2: chords F@1 C@3
+measure 3: chords F@1 C@3
+measure 4: chords G7@1 C@3
+measure 5: chords C@1 F@3
+measure 6: chords C@1 G@3
+measure 7: chords C@1 F@3
+measure 8: chords C@1 G@3
+measure 9: chords C@1
+measure 10: chords F@1 C@3
+measure 11: chords F@1 C@3
+measure 12: chords G7@1 C@3, barline final
+RH | 1 1 5 5 | 6 6 5 - | 4 4 3 3 | 2 2 1 - |
+RH | 5 5 4 4 | 3 3 2 - | 5 5 4 4 | 3 3 2 - |
+RH | 1 1 5 5 | 6 6 5 - | 4 4 3 3 | 2 2 1 - |
+LH | 1, - 5, - | 4, - 1, - | 4, - 1, - | 5, - 1, - |
+LH | 1, - 4, - | 1, - 5, - | 1, - 4, - | 1, - 5, - |
+LH | 1, - 5, - | 4, - 1, - | 4, - 1, - | 5, - 1, - |
+L1 [verse] Twin-kle twin-kle lit-tle star, how I won-der what you are.
+L1 [verse] Up a-bove the world so high, like a dia-mond in the sky.
+L1 [verse] Twin-kle twin-kle lit-tle star, how I won-der what you are.
