@@ -91,23 +91,28 @@ L1 [verse] Twin-kle twin-kle lit-tle star, how I won-der what you are.</code></p
 </table>
 <p>反覆、跳房子、強弱、踏板、倚音等寫法，請看<a href="format.txt">完整格式說明</a>。</p>
 
-<h2>請 AI 直接做成曲譜檔</h2>
-<p>如果你的 AI 可以執行程式並提供檔案下載，可以請它直接做出 <code>.solfanoz</code> 檔，在數譜用「開啟檔案…」開啟。把這段貼給它：</p>
+<h2>轉成曲譜檔</h2>
+<p>不想在 App 裡貼上，也可以用<a href="convert.html"><strong>曲譜轉換網頁</strong></a>。選檔案或貼上文字譜，就會自動轉好並下載，不用安裝任何東西，檔案也不會上傳。</p>
+<ul>
+  <li><strong>文字譜 → 曲譜檔：</strong>得到 <code>.solfanoz</code>，在數譜用「開啟檔案…」開啟。</li>
+  <li><strong>曲譜檔 → 文字譜：</strong>先在 App 的匯出選單按「分享曲譜檔…」存出 <code>.solfanoz</code>，轉成文字後自己改，或交給 AI 改。</li>
+</ul>
+<p>要請 AI 寫文字譜，把這段貼給它，再把回覆整段貼到轉換網頁：</p>
 <button type="button" data-copy="prompt">複製這段</button>
-<pre class="wrap"><code id="prompt">請幫我做一份數譜（Solfano）的曲譜檔。
+<pre class="wrap"><code id="prompt">請幫我寫一份數譜（Solfano）的文字譜。
 先讀格式說明：https://twater.cc/solfano/format.txt
-再下載工具：https://twater.cc/solfano/solfano.py
-寫好 JSON 後，用 solfano.py pack 檢查並打包，給我可以下載的 .solfanoz 檔。
+只要用「文字譜」的寫法，把整份譜放在一個程式碼框裡。
+每小節的時值要等於拍號，歌詞的字數要和右手的音數相同。
 看不清楚的音不要猜，請告訴我是第幾小節。
 
-我要的曲譜：（寫下曲名與需求，或附上樂譜、我現有的 .solfanoz 檔）</code></pre>
-<p>要修改現有的曲譜，先在 App 的匯出選單按「分享曲譜檔…」存出 <code>.solfanoz</code>，再附給 AI。改好的檔案會存成新的一首，不會蓋掉原本的。</p>
-<p>AI 如果打不開網址，請先下載上面兩個檔案，再附加給它。</p>
+我要的曲譜：（寫下曲名與需求，或附上樂譜、我現有的文字譜）</code></pre>
+<p>改好的檔案會存成新的一首，不會蓋掉原本的。AI 如果打不開網址，請先下載 format.txt 再附加給它。</p>
 
 <h2>格式與工具</h2>
 <ul>
   <li><a href="format.txt">format.txt</a>：完整格式說明，包含文字譜與檔案的每個欄位，AI 也讀得懂</li>
-  <li><a href="solfano.py" download>solfano.py</a>：解開、檢查、打包 <code>.solfanoz</code> 的工具，需要 Python 3.9 以上</li>
+  <li><a href="convert.html">曲譜轉換網頁</a>：文字譜、JSON 與 <code>.solfanoz</code> 互轉</li>
+  <li><a href="solfano.py" download>solfano.py</a>：給會寫程式的人或 AI 用的指令工具，需要 Python 3.9 以上</li>
   <li>範例〈Twinkle Twinkle Little Star〉：<a href="examples/twinkle.solfanoz" download>曲譜檔</a>、<a href="examples/twinkle.txt">文字譜</a>、<a href="examples/twinkle.json">JSON</a></li>
 </ul>
 
@@ -140,22 +145,28 @@ L1 [verse] Twin-kle twin-kle lit-tle star, how I won-der what you are.</code></p
 <h2>Change an existing score</h2>
 <p>Open the score and tap <strong>Edit</strong> (the pencil icon) to change notes yourself, or use <strong>AI Assist</strong> as above. You always see a preview first, and you can undo after applying.</p>
 
-<h2>Ask an AI for a score file</h2>
-<p>If your AI can run code and give you files, it can make a <code>.solfanoz</code> file that you open in Solfano. Paste this:</p>
+<h2>Convert to a score file</h2>
+<p>You can also use the <a href="convert.html?lang=en"><strong>score converter</strong></a>. Choose a file or paste a text score, and the result downloads automatically. There is nothing to install, and your file is never uploaded.</p>
+<ul>
+  <li><strong>Text to score file:</strong> you get a <code>.solfanoz</code> file that you open in Solfano.</li>
+  <li><strong>Score file to text:</strong> use <strong>Share Score File…</strong> in the app's export menu to get a <code>.solfanoz</code> file, convert it, then edit the text yourself or give it to an AI.</li>
+</ul>
+<p>To have an AI write the text score, paste this, then paste its whole reply into the converter:</p>
 <button type="button" data-copy="prompt-en">Copy</button>
-<pre class="wrap"><code id="prompt-en">Please make a score file for the Solfano app.
+<pre class="wrap"><code id="prompt-en">Please write a text score for the Solfano app.
 First read the format: https://twater.cc/solfano/format.txt
-Then download the tool: https://twater.cc/solfano/solfano.py
-Write the JSON, use "solfano.py pack" to check and pack it, and give me the .solfanoz file to download.
+Use only the text notation (文字譜) and put the whole score in one code block.
+Note lengths in each measure must add up to the time signature, and lyric syllables must match the right-hand notes.
 Do not guess notes you cannot read. Tell me which measures they are in.
 
-The score I want: (title and request, or attach sheet music or an existing .solfanoz file)</code></pre>
-<p>To change an existing score this way, use <strong>Share Score File…</strong> in the app's export menu and attach the file. The edited file opens as a new score and does not replace the original.</p>
+The score I want: (title and request, or attach sheet music or my existing text score)</code></pre>
+<p>The edited file opens as a new score and does not replace the original.</p>
 
 <h2>Format and tools</h2>
 <ul>
   <li><a href="format.txt">format.txt</a>: the full format, in Chinese with literal field names; AI assistants can read it</li>
-  <li><a href="solfano.py" download>solfano.py</a>: unpacks, checks and packs <code>.solfanoz</code> files (Python 3.9 or later)</li>
+  <li><a href="convert.html?lang=en">Score converter</a>: converts between text, JSON and <code>.solfanoz</code></li>
+  <li><a href="solfano.py" download>solfano.py</a>: a command-line tool for developers and AI agents (Python 3.9 or later)</li>
   <li>Example, "Twinkle Twinkle Little Star": <a href="examples/twinkle.solfanoz" download>score file</a>, <a href="examples/twinkle.txt">text score</a>, <a href="examples/twinkle.json">JSON</a></li>
 </ul>
 

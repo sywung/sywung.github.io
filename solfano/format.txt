@@ -10,6 +10,7 @@ Note for English readers: field names and values below are literal; an AI assist
 
 1. 文字譜（建議）。短、好寫、好檢查。使用者把它貼進 App 的「AI 協助」（AI Assist），看過預覽後套用。
    - 新曲：請使用者先按「新曲譜」（New Score），小節設為 1，建立後開「AI 協助」貼上。
+   - 也可以請使用者把整份文字貼到 https://twater.cc/solfano/convert.html ，會自動轉成 .solfanoz 下載，不必安裝任何東西。
    - 把整份譜放在一個 ``` 程式碼框裡，說明寫在框外。框內每一行都要符合格式。
 2. 檔案 .solfanoz。適合你能執行 Python 或能產生檔案時，也適合文字譜寫不出的內容（副標題、作詞、作曲、版權、指法、琶音、圓滑線）。
    - 工具：https://twater.cc/solfano/solfano.py（只需要 Python 3.9+）。先寫 JSON，再 `python3 solfano.py pack 歌.json 歌.solfanoz`。

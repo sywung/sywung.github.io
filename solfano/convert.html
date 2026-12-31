@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 不准連到任何地方：檔案只在這個頁面裡處理 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <title>曲譜轉換 — 數譜 Solfano / Score converter</title>
+  <meta name="description" content="把文字譜轉成數譜（Solfano）的 .solfanoz 曲譜檔，或把 .solfanoz 轉成文字譜來修改。在瀏覽器裡完成，檔案不會上傳。Convert Solfano scores in your browser." />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Heiti TC", Arial, sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 2rem;
+      background-color: #ffffff;
+      color: #111111;
+    }
+    main { max-width: 860px; margin: auto; }
+    h1, h2 { line-height: 1.4; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    h2 { margin-top: 2rem; font-size: 1.4rem; }
+    ul { padding-left: 1.5rem; }
+    [hidden] { display: none !important; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; background: #f3f3f1; padding: 0.1em 0.35em; border-radius: 4px; }
+    #drop { border: 2px dashed #888; border-radius: 12px; padding: 2rem 1.25rem; text-align: center; margin: 1.5rem 0; }
+    #drop.over { border-color: #2563eb; background: #eff5ff; }
+    #drop p { margin: 0.75rem 0 0; color: #555; }
+    button { font: inherit; padding: 0.5rem 1.1rem; border: 1px solid #888; border-radius: 8px; background: #fff; color: #111; cursor: pointer; }
+    button:hover { background: #f3f3f1; }
+    button.main { background: #111; border-color: #111; color: #fff; }
+    button.main:hover { background: #333; }
+    button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 16rem; padding: 0.8rem; border: 1px solid #888; border-radius: 8px; line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; white-space: pre; overflow: auto; color: #111; background: #fff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0; }
+    #status { white-space: pre-line; border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; background: #eef6ee; border: 1px solid #b7d3b7; overflow-wrap: anywhere; }
+    #status.problem { background: #fdf0ee; border-color: #e0aaa2; }
+    footer { margin-top: 3rem; font-size: 0.9rem; color: #555; }
+    @media (max-width: 600px) { body { padding: 1.25rem; } }
+  </style>
+</head>
+<body>
+<main>
+<p><a href="/solfano/" data-en="Solfano">數譜（Solfano）</a> · <a href="format.html" data-en="Make and edit scores">自己做譜、改譜</a> · <button type="button" id="language" lang="en">English</button></p>
+<h1 data-en="Score converter">曲譜轉換</h1>
+<p data-en="Choose a file and it is converted and downloaded for you. Everything happens in your browser; your file is never uploaded.">選一個檔案，會自動轉好並下載。全部在你的瀏覽器裡完成，檔案不會上傳到任何地方。</p>
+
+<div id="drop">
+  <button type="button" class="main" id="choose" data-en="Choose a file">選擇檔案</button>
+  <input type="file" id="file" hidden />
+  <p data-en="or drop a file here">或把檔案拖到這裡</p>
+</div>
+<ul>
+  <li data-en="A .solfanoz score becomes a text score that you or an AI can edit."><code>.solfanoz</code> 曲譜檔會轉成文字譜，自己或 AI 都能改。</li>
+  <li data-en="A text score (.txt) or .json becomes a .solfanoz file that you open in Solfano.">文字譜（<code>.txt</code>）或 <code>.json</code> 會轉成 <code>.solfanoz</code>，用數譜開啟。</li>
+</ul>
+
+<div id="status" role="status" aria-live="polite" hidden></div>
+
+<h2 data-en="Paste or edit text">貼上或修改文字譜</h2>
+<label for="text" id="text-label"></label>
+<textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="title: ...&#10;measures: 1-4&#10;key: 1=C&#10;time: 4/4&#10;tempo: 96&#10;RH | 1 1 5 5 | 6 6 5 - | 4 4 3 3 | 2 2 1 - |"></textarea>
+<div class="actions">
+  <button type="button" class="main" id="make" data-en="Download .solfanoz">下載 .solfanoz</button>
+  <button type="button" id="save-text" data-en="Download text">下載文字譜</button>
+  <button type="button" id="save-json" data-en="Download JSON">下載 JSON</button>
+  <button type="button" id="clear" data-en="Start over">重新開始</button>
+</div>
+
+<h2 data-en="Notes">說明</h2>
+<ul>
+  <li data-en="You can paste an AI's whole reply. Only the score is read.">AI 的回覆可以整段貼上，只會讀譜的部分。</li>
+  <li data-en="Text scores cannot hold fingering, slurs, arpeggios or credits. To keep them, open the original .solfanoz here first, then edit the text or choose the edited file without closing the page.">文字譜寫不出指法、圓滑線、琶音和作者。想保留，請先在這裡開啟原本的 <code>.solfanoz</code>，不要關掉網頁，再修改文字或選擇改好的檔案。</li>
+  <li data-en="To get a .solfanoz file from the app, open a score and choose Share Score File… in the export menu.">在 App 裡打開曲譜，從匯出選單按「分享曲譜檔…」，就能取得 <code>.solfanoz</code>。</li>
+  <li data-en="Notation and file format: see format.txt">寫法與檔案格式：<a href="format.txt">format.txt</a></li>
+</ul>
+
+<footer><p><a href="/solfano/">數譜 Solfano</a> · <a href="/">twater.cc</a></p></footer>
+<noscript>這個網頁需要開啟 JavaScript。This page needs JavaScript.</noscript>
+</main>
+<script type="module" src="convert.js"></script>
+</body>
+</html>
