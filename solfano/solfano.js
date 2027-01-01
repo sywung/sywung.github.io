@@ -214,12 +214,14 @@ export function check(score) {
 
 const isWhole = (value, low, high) => Number.isInteger(value) && value >= low && value <= high;
 const isPitch = (p) => isWhole(p.degree, 1, 7) && isWhole(p.octave, -5, 5) && isWhole(p.alteration, -2, 2);
+const isFingerPlace = (p) => p === null || (Number.isInteger(p?.note) && p.note >= 0 && Number.isFinite(p.x) && Number.isFinite(p.y));
 const isValue = (v) => BASES.includes(v.base) && isWhole(v.dots, 0, 3) && !(v.triplet && v.dots);
 
 function badEvent(event) {
   if (!isValue(event.value) || event.graceNotes.some((g) => !isValue(g.value))) return say("時值不對", "invalid note length");
   if ([...event.notes, ...event.graceNotes].some((n) => !isPitch(n.pitch))) return say("音高不對", "invalid pitch");
   if (event.articulations?.some((a) => !ARTICULATIONS.some(([name]) => name === a))) return say("奏法不對", "invalid articulation");
+  if (event.fingeringPositions != null && !(Array.isArray(event.fingeringPositions) && event.fingeringPositions.every(isFingerPlace))) return say("指法的位置不對", "invalid fingering position");
   return null;
 }
 
@@ -805,7 +807,7 @@ function writeMarks(measure, change, number) {
   }
 }
 
-/** 起拍相同的音沿用原本的 id，歌詞才會保留；音高也相同時，連同文字譜寫不出的力度、指法、琶音一起保留。 */
+/** 起拍相同的音沿用原本的 id，歌詞才會保留；音高也相同時，連同文字譜寫不出的力度、指法與它的位置、琶音一起保留。 */
 function replaceEvents(measure, key, events) {
   if (!events.length && !voiceEvents(measure, key.hand, key.number).length) return; // 不留空的聲部
   const originals = new Map();
@@ -826,8 +828,9 @@ function replaceEvents(measure, key, events) {
 function inherit(event, old) {
   const pitches = (e) => e.notes.map((n) => [n.pitch.degree, n.pitch.octave, n.pitch.alteration]);
   const isSame = same(pitches(event), pitches(old));
+  const moved = isSame && old.fingeringPositions?.some(Boolean) && old.fingering.map((_, i) => old.fingeringPositions[i] ?? null);
   return {
-    ...event, id: old.id, ...(old.velocity != null && { velocity: old.velocity }), fingering: isSame ? old.fingering : [], hasArpeggio: isSame && old.hasArpeggio,
+    ...event, id: old.id, ...(moved && { fingeringPositions: moved }), ...(old.velocity != null && { velocity: old.velocity }), fingering: isSame ? old.fingering : [], hasArpeggio: isSame && old.hasArpeggio,
     notes: isSame ? event.notes.map((n, i) => ({ ...n, id: old.notes[i].id })) : event.notes,
   };
 }

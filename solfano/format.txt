@@ -201,7 +201,8 @@ JSON 最外層：
 | `id`★ | 識別碼；歌詞用它對應 |
 | `value` | 時值 `{"base": 4, "dots": 0}`。base 是 1、2、4、8、16、32、64 分音符；dots★ 是附點數 0～3。三連音加 `"triplet": true`，長度變成三分之二，而且 dots 要是 0 |
 | `notes`★ | 音的陣列，由低到高；`[]` 是休止符 |
-| `fingering`★ | 指法，字串陣列，如 `["1", "3", "5"]` |
+| `fingering`★ | 指法，字串陣列，由低音到高音，如 `["1", "3", "5"]` |
+| `fingeringPositions` | 選用，0.3.1 起。自己擺的指法位置，順序和 fingering 相同；沒移動過的寫 `null`，例如 `[null, {"note": 1, "x": 0.65, "y": -0.2}]`。note 是跟著和弦裡的第幾個音（0 是最低音）；x 往右、y 往下為正，從那個音的數字正中間算起，以音符字級為單位，-3～3。全部照自動位置時不要寫 |
 | `graceNotes`★ | 倚音 `[{"pitch": 音高, "value": 時值}]`，最多 4 個，不占時間 |
 | `hasArpeggio`★ | 琶音，true 或 false |
 | `articulations` | 選用。staccato、accent、fermata |
@@ -246,7 +247,7 @@ JSON 最外層：
 
 ## layout（全部選用）
 
-paper（a4、a3、letter、phone）、isLandscape、margin、verticalMargin（單位是點，1/72 英寸）、hasCompactSpacing、noteSize、lyricSize、titleSize、creditSize、measuresPerLine、hands（both、right、left）、lyricTracks（要顯示的歌詞組 id）、showsTitle、showsSubtitle、showsLyricist、showsComposer、showsFingering、showsMeasureNumbers、showsCopyright、labelLanguage（zh-Hant、zh-Hans、en）。
+paper（a4、a3、letter、phone）、isLandscape、margin、verticalMargin（單位是點，1/72 英寸）、hasCompactSpacing、noteSize、lyricSize、titleSize、creditSize、measuresPerLine、hands（both、right、left）、lyricTracks（要顯示的歌詞組 id）、showsTitle、showsSubtitle、showsLyricist、showsComposer、showsFingering、circlesFingering（指法加圓圈）、fingeringSize（指法字級，5～32；不寫就跟著音符）、fingeringPlacement（和弦指法的位置：above 音符上方、beside 音符旁）、showsMeasureNumbers、showsCopyright、labelLanguage（zh-Hant、zh-Hans、en）。
 
 ## settings（全部選用）
 

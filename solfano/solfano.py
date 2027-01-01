@@ -181,6 +181,14 @@ def walk_ids(measure):
             yield from event["notes"]
 
 
+def is_finger_places(places):
+    def number(value, kinds):
+        return isinstance(value, kinds) and not isinstance(value, bool)
+    return places is None or isinstance(places, list) and all(
+        p is None or isinstance(p, dict) and number(p.get("note"), int) and p["note"] >= 0
+        and number(p.get("x"), (int, float)) and number(p.get("y"), (int, float)) for p in places)
+
+
 def check_measure(measure, previous):
     time, fifths = measure["timeSignature"], measure["key"]["fifths"]
     if time["beats"] not in range(1, 65) or time["beatUnit"] not in BASES:
@@ -206,6 +214,8 @@ def check_measure(measure, previous):
                 midi(grace["pitch"], fifths), length(grace["value"])
             if set(event.get("articulations") or []) - {"staccato", "accent", "fermata"}:
                 raise Bad(f"奏法不對：{event['articulations']}")
+            if not is_finger_places(event.get("fingeringPositions")):
+                raise Bad(f"指法的位置不對：{event['fingeringPositions']}")
             sounding = [midi(n["pitch"], fifths) for n in event["notes"]]
             if any(not 21 <= s <= 108 for s in sounding):
                 warnings.append(f"{name}：超出 88 鍵")
