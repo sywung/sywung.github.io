@@ -18,13 +18,14 @@ from pathlib import Path
 
 MAGIC = b"SOLFANOZ\x01\x00"
 MAX_BYTES = 50 * 1024 * 1024
-SCHEMA = 6
+SCHEMA = 7
 KEYS = ["Cb", "Gb", "Db", "Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#"]
 BASES = (1, 2, 4, 8, 16, 32, 64)
 STEPS = (0, 2, 4, 5, 7, 9, 11)
 BARLINES = ("normal", "double", "repeatStart", "repeatEnd", "final")
 DYNAMICS = ("pp", "p", "mp", "mf", "f", "ff", "cresc", "dim", "end")
 JUMPS = ("segno", "coda", "toCoda", "fine", "dc", "dcAlFine", "dcAlCoda", "ds", "dsAlFine", "dsAlCoda")
+ORNAMENTS = ("tr", "trLong", "mordentUp", "mordentDown", "mordentUpLong", "mordentDownLong", "turn", "turnInverted")
 QUALITY = re.compile(r"(?:maj|min|dim|aug|sus|add|omit|alt|no|/9|[mMo°øΔ+\-#b()0-9])*")
 
 
@@ -108,6 +109,8 @@ def reader_version(score):
     """讀這份曲譜最少要第幾版格式；較舊的 App 會請使用者更新，而不是默默漏掉內容。"""
     measures = score["measures"]
     events = [e for m in measures for v in m["voices"] for e in v["events"]]
+    if score.get("ottavas") or any(e.get("ornament") for e in events):
+        return 7
     if any(m.get("jumps") for m in measures):
         return 6
     if any(m.get("dynamics") or m.get("pedals") for m in measures) or any(e.get("articulations") for e in events):
@@ -146,10 +149,11 @@ def check(score):
     ids = [x["id"] for m in score["measures"] for x in walk_ids(m)]
     if len(ids) != len(set(ids)):
         errors.append("小節、項目或音符的 id 重複")
+    shifts = ottava_shifts(score)
     previous, pickup, total = {}, None, len(score["measures"])
     for index, measure in enumerate(score["measures"]):
         try:
-            found, longest = check_measure(measure, previous)
+            found, longest = check_measure(measure, previous, shifts)
         except Bad as problem:
             errors.append(f"第 {index + 1} 小節：{problem}")
             continue
@@ -170,7 +174,33 @@ def check(score):
             warnings.append(f"第 {track['verseNumber']} 段歌詞有 {lost} 個字對不到音符")
     if any(s["from"] not in events or s["to"] not in events for s in score["slurs"]):
         warnings.append("有圓滑線對不到音符")
+    for mark in score.get("ottavas") or []:
+        if mark["kind"] not in ("8va", "8vb"):
+            errors.append(f"ottavas 的 kind 只能是 8va 或 8vb：{mark['kind']}")
+        elif mark["from"] not in shifts or mark["to"] not in shifts:
+            warnings.append("有 8va／8vb 對不到音符，或起訖不在同一聲部、順序相反")
     return errors, warnings
+
+
+def ottava_shifts(score):
+    """8va、8vb 蓋到的項目 id 與移動的半音數。"""
+    order = {}
+    for voice in (v for m in score["measures"] for v in m["voices"]):
+        order.setdefault((voice["key"]["hand"], voice["key"]["number"]), []).extend(e["id"] for e in voice["events"])
+    shifts = {}
+    for mark in score.get("ottavas") or []:
+        for events in order.values():
+            if mark["from"] in events and mark["to"] in events:
+                covered = events[events.index(mark["from"]):events.index(mark["to"]) + 1]
+                shifts.update(dict.fromkeys(covered, 12 if mark["kind"] == "8va" else -12))
+    return shifts
+
+
+def is_ornament(mark):
+    if mark is None:
+        return True
+    alteration = mark.get("alteration", 0)
+    return mark.get("kind") in ORNAMENTS and alteration in (-1, 0, 1) and not (alteration and mark["kind"].startswith("turn"))
 
 
 def walk_ids(measure):
@@ -189,7 +219,7 @@ def is_finger_places(places):
         and number(p.get("x"), (int, float)) and number(p.get("y"), (int, float)) for p in places)
 
 
-def check_measure(measure, previous):
+def check_measure(measure, previous, shifts):
     time, fifths = measure["timeSignature"], measure["key"]["fifths"]
     if time["beats"] not in range(1, 65) or time["beatUnit"] not in BASES:
         raise Bad(f"拍號不對：{time}")
@@ -216,8 +246,10 @@ def check_measure(measure, previous):
                 raise Bad(f"奏法不對：{event['articulations']}")
             if not is_finger_places(event.get("fingeringPositions")):
                 raise Bad(f"指法的位置不對：{event['fingeringPositions']}")
+            if not is_ornament(event.get("ornament")):
+                raise Bad(f"裝飾音不對：{event['ornament']}")
             sounding = [midi(n["pitch"], fifths) for n in event["notes"]]
-            if any(not 21 <= s <= 108 for s in sounding):
+            if any(not 21 <= s + shifts.get(event["id"], 0) <= 108 for s in sounding):
                 warnings.append(f"{name}：超出 88 鍵")
             if any(n["isTiedFromPrevious"] and s not in previous.get(key, ()) for n, s in zip(event["notes"], sounding)):
                 warnings.append(f"{name}：延音線前面沒有相同的音")

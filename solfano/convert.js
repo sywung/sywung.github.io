@@ -76,7 +76,9 @@ async function saveScore({ box, ignored = [] }, intro = "") {
   const file = await pack(box);
   const name = download(file, box.manifest.title, "solfanoz");
   const { warnings } = check(box.score);
-  const notes = [...ignored.map((line) => say(`看不懂而略過：${line.slice(0, 60)}`, `Skipped, not understood: ${line.slice(0, 60)}`)), ...warnings];
+  const isNew = complete(box).manifest.minReaderVersion > 6; // App Store 的新版上架後拿掉
+  const notes = [...(isNew ? [say("這份曲譜有裝飾音或 8va／8vb，App 0.3.1 打不開，要用更新的版本。", "This score has ornaments or 8va/8vb. App version 0.3.1 cannot open it; a newer version is needed.")] : []),
+    ...ignored.map((line) => say(`看不懂而略過：${line.slice(0, 60)}`, `Skipped, not understood: ${line.slice(0, 60)}`)), ...warnings];
   const more = notes.length > 10 ? [say(`還有 ${notes.length - 10} 項`, `${notes.length - 10} more`)] : [];
   showStatus([
     `${intro}${say(`已下載「${name}」，共 ${box.score.measures.length} 小節。用數譜開啟這個檔案就可以了。`, `Downloaded "${name}" with ${box.score.measures.length} measures. Open it in Solfano.`)}`,

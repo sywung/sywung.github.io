@@ -5,7 +5,7 @@ const MAGIC = new Uint8Array([...new TextEncoder().encode("SOLFANOZ"), 1, 0]);
 const MAX_BYTES = 50 * 1024 * 1024;
 const MAX_TEXT = 500_000;
 const MAX_MEASURES = 2_000;
-const SCHEMA = 6;
+const SCHEMA = 7;
 const BASES = [1, 2, 4, 8, 16, 32, 64];
 const STEPS = [0, 2, 4, 5, 7, 9, 11];
 const KEYS = ["Cb", "Gb", "Db", "Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#"];
@@ -17,6 +17,10 @@ const JUMPS = ["segno", "coda", "toCoda", "fine", "dc", "dcAlFine", "dcAlCoda", 
 const RETURNS = JUMPS.slice(4);
 const LYRIC_KINDS = ["verse", "translation", "romanization"];
 const ARTICULATIONS = [["staccato", "*"], ["accent", ">"], ["fermata", "^"]];
+// 裝飾音；迴音上下兩個音都會彈到，不能加升降。
+const ORNAMENTS = ["tr", "trLong", "mordentUp", "mordentDown", "mordentUpLong", "mordentDownLong", "turn", "turnInverted"];
+const TURNS = ORNAMENTS.slice(6);
+const OTTAVAS = ["8va", "8vb"];
 const QUALITY = /^(?:maj|min|dim|aug|sus|add|omit|alt|no|\/9|[mMo°øΔ+\-#b()0-9])*$/u;
 
 /** 內容不符合格式；訊息直接給使用者看。 */
@@ -158,8 +162,9 @@ function manifestOf(old, score) {
 }
 
 /** 讀這份曲譜最少要第幾版格式；較舊的 App 會請使用者更新，而不是默默漏掉內容。 */
-function readerVersion({ measures }) {
+function readerVersion({ measures, ottavas }) {
   const events = measures.flatMap((m) => m.voices.flatMap((v) => v.events));
+  if (ottavas?.length || events.some((e) => e.ornament)) return 7;
   if (measures.some((m) => m.jumps?.length)) return 6;
   if (measures.some((m) => m.dynamics?.length || m.pedals?.length) || events.some((e) => e.articulations?.length)) return 5;
   if (measures.some((m) => m.chords?.length)) return 4;
@@ -171,7 +176,7 @@ function readerVersion({ measures }) {
 
 /** errors：App 打不開。warnings：打得開，但拍數或連結可能不對。 */
 export function check(score) {
-  const errors = [], warnings = [], previous = {}, ids = [];
+  const errors = [], warnings = [], previous = {}, ids = [], shifts = ottavaShifts(score);
   let pickup = null;
   score.measures.forEach((measure, index) => {
     const at = say(`第 ${index + 1} 小節`, `Measure ${index + 1}`);
@@ -187,7 +192,7 @@ export function check(score) {
         const bad = badEvent(event);
         if (bad) { errors.push(`${at} ${name}：${bad}`); return; }
         const sounding = event.notes.map((n) => midi(n.pitch, measure.key.fifths));
-        if (sounding.some((s) => s < 21 || s > 108)) warnings.push(`${at} ${name}：${say("超出 88 鍵", "outside the 88 keys")}`);
+        if (sounding.some((s) => s + (shifts.get(event.id) ?? 0) < 21 || s + (shifts.get(event.id) ?? 0) > 108)) warnings.push(`${at} ${name}：${say("超出 88 鍵", "outside the 88 keys")}`);
         if (event.notes.some((n, i) => n.isTiedFromPrevious && !previous[name]?.includes(sounding[i]))) {
           warnings.push(`${at} ${name}：${say("延音線前面沒有相同的音", "a tie has no matching note before it")}`);
         }
@@ -209,8 +214,27 @@ export function check(score) {
   });
   if (new Set(ids).size !== ids.length) errors.push(say("小節、項目或音符的 id 重複。", "Some ids are used more than once."));
   if (score.lyricTracks.some((t) => !LYRIC_KINDS.includes(t.kind))) errors.push(say("歌詞的 kind 不對。", "A lyric track has an invalid kind."));
+  if (score.ottavas?.some((o) => !OTTAVAS.includes(o.kind) || typeof o.from !== "string" || typeof o.to !== "string")) errors.push(say("8va／8vb 不對。", "Invalid 8va/8vb."));
   return { errors, warnings };
 }
+
+// ---- 8va、8vb ----
+
+/** 每個八度記號蓋到的項目 id；起訖不在同一聲部或順序相反的略過。 */
+function ottavaRanges(score) {
+  if (!score.ottavas?.length) return [];
+  const order = {}, places = new Map();
+  for (const voice of score.measures.flatMap((m) => m.voices)) {
+    const events = (order[label(voice.key)] ??= []);
+    for (const event of voice.events) places.set(event.id, [events, events.push(event.id) - 1]);
+  }
+  return score.ottavas.flatMap((ottava) => {
+    const from = places.get(ottava.from), to = places.get(ottava.to);
+    return from && to && from[0] === to[0] && from[1] <= to[1] ? [{ ottava, events: from[0].slice(from[1], to[1] + 1) }] : [];
+  });
+}
+
+const ottavaShifts = (score) => new Map(ottavaRanges(score).flatMap(({ ottava, events }) => events.map((id) => [id, ottava.kind === "8va" ? 12 : -12])));
 
 const isWhole = (value, low, high) => Number.isInteger(value) && value >= low && value <= high;
 const isPitch = (p) => isWhole(p.degree, 1, 7) && isWhole(p.octave, -5, 5) && isWhole(p.alteration, -2, 2);
@@ -221,6 +245,8 @@ function badEvent(event) {
   if (!isValue(event.value) || event.graceNotes.some((g) => !isValue(g.value))) return say("時值不對", "invalid note length");
   if ([...event.notes, ...event.graceNotes].some((n) => !isPitch(n.pitch))) return say("音高不對", "invalid pitch");
   if (event.articulations?.some((a) => !ARTICULATIONS.some(([name]) => name === a))) return say("奏法不對", "invalid articulation");
+  const o = event.ornament;
+  if (o != null && !(ORNAMENTS.includes(o.kind) && isWhole(o.alteration ?? 0, -1, 1) && !(o.alteration && TURNS.includes(o.kind)))) return say("裝飾音不對", "invalid ornament");
   if (event.fingeringPositions != null && !(Array.isArray(event.fingeringPositions) && event.fingeringPositions.every(isFingerPlace))) return say("指法的位置不對", "invalid fingering position");
   return null;
 }
@@ -343,10 +369,12 @@ const formatPitch = (p) => (p.alteration > 0 ? "#" : "b").repeat(Math.abs(p.alte
 
 function formatEvent(event) {
   const marks = ARTICULATIONS.filter(([name]) => event.articulations?.includes(name)).map(([, symbol]) => symbol).join("");
-  if (!event.notes.length) return `${marks}0${formatValue(event.value)}`;
+  const { kind, alteration } = event.ornament ?? {};
+  const ornament = kind ? `<${kind}${alteration > 0 ? "#" : alteration < 0 ? "b" : ""}>` : "";
+  if (!event.notes.length) return `${ornament}${marks}0${formatValue(event.value)}`;
   const grace = event.graceNotes.map((g) => `${formatPitch(g.pitch)}:${g.value.base}${".".repeat(g.value.dots)}`).join(" ");
   const notes = event.notes.map((n) => (n.isTiedFromPrevious ? "~" : "") + formatPitch(n.pitch));
-  return marks + (grace && `{${grace}}`) + (notes.length === 1 ? notes[0] : `(${notes.join(" ")})`) + formatValue(event.value);
+  return ornament + marks + (grace && `{${grace}}`) + (notes.length === 1 ? notes[0] : `(${notes.join(" ")})`) + formatValue(event.value);
 }
 
 /** 三連音整組用 [ ] 括起來：從第一個三連音時值累加，回到二等分的格子上就是一組。 */
@@ -418,6 +446,7 @@ export function omissions(score) {
     [say("指法", "fingering"), events.filter((e) => e.fingering.length).length],
     [say("琶音", "arpeggio"), events.filter((e) => e.hasArpeggio).length],
     [say("圓滑線", "slurs"), score.slurs.length],
+    ["8va／8vb", ottavaRanges(score).length],
     [say("右手旋律以外的歌詞", "lyrics outside the right-hand melody"), offSlots],
     [say("一個音上有好幾個字的歌詞", "lyrics with several words on one note"), crowded.length],
   ].filter(([, count]) => count).map(([name]) => name);
@@ -426,7 +455,7 @@ export function omissions(score) {
 // ---- 文字譜的音符 ----
 
 const fixMarks = { "｜": "|", "’": "'", "‘": "'", "′": "'", "，": ",", "（": "(", "）": ")", "＃": "#", "♯": "#", "♭": "b", "–": "-", "—": "-", "−": "-",
-  "～": "~", "＿": "_", "：": ":", "＞": ">", "＊": "*", "＾": "^" };
+  "～": "~", "＿": "_", "：": ":", "＜": "<", "＞": ">", "＊": "*", "＾": "^" };
 
 /** 讀一個聲部的文字，每個小節回傳一組項目。`first` 是第一個小節的號碼，寫錯時好指出位置。 */
 function parseMeasures(text, name, first) {
@@ -484,7 +513,18 @@ function parseMeasure(text, bad) {
     }
     return items;
   };
+  const readOrnament = () => {
+    const name = /^[^>\s]*/u.exec(text.slice(at))[0];
+    at += name.length;
+    if (!take(">")) bad("裝飾音缺少 >", "an ornament is missing >");
+    const alteration = name.endsWith("#") ? 1 : name.endsWith("b") ? -1 : 0;
+    const plain = (alteration ? name.slice(0, -1) : name).toLowerCase();
+    const kind = ORNAMENTS.find((o) => o.toLowerCase() === plain);
+    if (!kind || (alteration && TURNS.includes(kind))) bad(`裝飾音只能是 ${ORNAMENTS.join(" ")}，卻是「${name.slice(0, 40)}」`, `an ornament must be one of ${ORNAMENTS.join(" ")}, not "${name.slice(0, 40)}"`);
+    return { kind, ...(alteration && { alteration }) };
+  };
   const event = (inTriplet) => {
+    const ornament = take("<") ? readOrnament() : null;
     const marks = [];
     for (let m; (m = ARTICULATIONS.find(([, symbol]) => symbol === text[at])); at += 1) marks.push(m[0]);
     if (new Set(marks).size !== marks.length) bad("奏法記號重複了", "an articulation is repeated");
@@ -494,13 +534,14 @@ function parseMeasure(text, bad) {
       notes = group(")", note);
       if (!notes.length) bad("和弦是空的", "a chord is empty");
     } else if (!take("0")) notes = [note()];
+    else if (ornament) bad("休止符不能有裝飾音", "a rest cannot have an ornament");
     else if (graceNotes.length || marks.some((m) => m !== "fermata")) bad("休止符只能有延長記號 ^", "a rest can only have a fermata ^");
     const value = duration(true);
     if (inTriplet && value.dots) bad("三連音裡不能有附點", "triplets cannot contain dots");
     boundary(inTriplet);
     notes.sort((a, b) => midi(a.pitch) - midi(b.pitch));
     const articulations = ARTICULATIONS.map(([name]) => name).filter((name) => marks.includes(name));
-    return { id: newID(), value: inTriplet ? { ...value, triplet: true } : value, notes, graceNotes, fingering: [], hasArpeggio: false, ...(articulations.length && { articulations }) };
+    return { id: newID(), value: inTriplet ? { ...value, triplet: true } : value, notes, graceNotes, fingering: [], hasArpeggio: false, ...(ornament && { ornament }), ...(articulations.length && { articulations }) };
   };
   const events = [];
   let inTriplet = false;
@@ -707,7 +748,7 @@ export function revise(original, page) {
     applyChange(score, change, change.measure - 1, last);
   }
   for (const voice of voices) voice.measures.forEach((events, i) => replaceEvents(score.measures[start + i], voice.key, events));
-  dropOrphans(score);
+  dropOrphans(score, original);
   writeLyrics(score, page.lyrics, start, last, original);
   return score;
 }
@@ -835,11 +876,18 @@ function inherit(event, old) {
   };
 }
 
-/** 音符被刪除時，掛在上面的歌詞與圓滑線一起移除。 */
-function dropOrphans(score) {
+/** 音符被刪除時，掛在上面的歌詞與圓滑線一起移除；8va 縮到還在的音，其餘的音才不會突然差八度。 */
+function dropOrphans(score, original) {
   const known = new Set(score.measures.flatMap((m) => m.voices.flatMap((v) => v.events.map((e) => e.id))));
   for (const track of score.lyricTracks) track.syllables = Object.fromEntries(Object.entries(track.syllables).filter(([id]) => known.has(id)));
   score.slurs = score.slurs.filter((s) => known.has(s.from) && known.has(s.to));
+  if (!score.ottavas) return;
+  const ranges = ottavaRanges(original);
+  setList(score, "ottavas", score.ottavas.flatMap((ottava) => {
+    if (known.has(ottava.from) && known.has(ottava.to)) return [ottava];
+    const kept = ranges.find((r) => same(r.ottava, ottava))?.events.filter((id) => known.has(id)) ?? [];
+    return kept.length ? [{ ...ottava, from: kept[0], to: kept.at(-1) }] : [];
+  }));
 }
 
 function writeLyrics(score, lines, start, last, original) {
